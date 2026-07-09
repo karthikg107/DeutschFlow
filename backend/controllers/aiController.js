@@ -15,6 +15,16 @@ export const handleMessage = async (req, res) => {
   try {
     const { message, mode, level } = req.body;
 
+    if (typeof message !== "string" || !message.trim()) {
+      return res.status(400).json({ message: "Message is required" });
+    }
+
+    if (message.length > 1000) {
+      return res.status(400).json({
+        message: "Message is too long. Please keep it under 1000 characters.",
+      });
+    }
+
     const userId = req.user.id;
 
     // Reset memory when mode/level changes
@@ -87,6 +97,7 @@ Example: ...
           ...chatHistory,
         ],
         temperature: 0.5,
+        max_tokens: 400,
       });
 
       const reply =

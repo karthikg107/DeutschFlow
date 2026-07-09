@@ -27,6 +27,7 @@ Return ONLY the translated sentence.
       },
     ],
     temperature: 0,
+    max_tokens: 300,
   });
 
   return completion.choices[0].message.content;

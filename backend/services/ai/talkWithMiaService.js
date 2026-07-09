@@ -61,7 +61,9 @@ Oh, interessant! Aus welcher Stadt kommst du?
 
       messages,
 
-      temperature: 0.8
+      temperature: 0.8,
+
+      max_tokens: 300,
 
     });
 

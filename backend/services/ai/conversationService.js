@@ -23,6 +23,7 @@ export const handleConversation = async (message, userId, level) => {
     model: "gpt-4.1-mini",
     messages,
     temperature: 0.5,
+    max_tokens: 400,
   });
 
   let reply = completion.choices[0].message.content;
