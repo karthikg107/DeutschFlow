@@ -1,5 +1,38 @@
 import prisma from "../prisma/prismaClient.js";
 
+// Pronunciation and scenario lessons live in static frontend data files
+// (src/data/pronunciationSentences.js, src/data/speakingScenarios.js) rather
+// than the database, so they're validated against a mirrored allowlist here.
+// Grammar lessons are DB-backed (Topic.slug) and are looked up directly.
+const PRONUNCIATION_LEVELS = ["a1", "a2", "b1"];
+
+const SCENARIO_IDS_BY_LEVEL = {
+  a1: [1, 2, 3, 4, 10, 11, 12],
+  a2: [5, 6, 7, 13, 14, 15, 16],
+  b1: [8, 9, 17, 18, 19],
+};
+
+const isValidLessonSlug = async (lessonSlug) => {
+  if (lessonSlug === "talk-with-mia") return true;
+
+  const pronunciationMatch = lessonSlug.match(/^pronunciation-([a-z0-9]+)$/);
+  if (pronunciationMatch) {
+    return PRONUNCIATION_LEVELS.includes(pronunciationMatch[1]);
+  }
+
+  const scenarioMatch = lessonSlug.match(/^scenario-([a-z0-9]+)-(\d+)$/);
+  if (scenarioMatch) {
+    const [, level, id] = scenarioMatch;
+    return (SCENARIO_IDS_BY_LEVEL[level] || []).includes(Number(id));
+  }
+
+  const topic = await prisma.topic.findUnique({
+    where: { slug: lessonSlug },
+  });
+
+  return !!topic;
+};
+
 export const saveProgress = async (
   req,
   res
@@ -8,6 +41,14 @@ export const saveProgress = async (
   try {
 
     const { lessonSlug } = req.body;
+
+    if (!lessonSlug || typeof lessonSlug !== "string") {
+      return res.status(400).json({ message: "lessonSlug is required" });
+    }
+
+    if (!(await isValidLessonSlug(lessonSlug))) {
+      return res.status(400).json({ message: "Unknown lesson" });
+    }
 
     // check existing progress
     const existingProgress =
