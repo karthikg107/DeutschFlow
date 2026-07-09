@@ -50,7 +50,7 @@ function Sidebar() {
         </nav>
       </aside>
 
-      {/* Mobile bottom nav — 5 items, icons only */}
+      {/* Mobile bottom nav — 6 items, icons only */}
       <nav className="bottom-nav" aria-label="Main navigation">
         {bottomMenu.map((item) => (
           <Link
