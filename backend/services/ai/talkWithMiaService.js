@@ -13,7 +13,7 @@ export const handleTalkWithMia = async (
   const openai = getOpenAI();
 
   const history =
-    getMemory(userId, "talkWithMia");
+    await getMemory(userId, "talkWithMia");
 
   const messages = [
 
@@ -70,14 +70,14 @@ Oh, interessant! Aus welcher Stadt kommst du?
   const reply =
     completion.choices[0].message.content;
 
-  addToMemory(
+  await addToMemory(
     userId,
     "talkWithMia",
     "user",
     message
   );
 
-  addToMemory(
+  await addToMemory(
     userId,
     "talkWithMia",
     "assistant",

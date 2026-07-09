@@ -28,7 +28,7 @@ export const handleMessage = async (req, res) => {
     const userId = req.user.id;
 
     // Reset memory when mode/level changes
-    resetMemoryIfNeeded(userId, mode, level);
+    await resetMemoryIfNeeded(userId, mode, level);
 
     // 🗣️ Conversation
     if (mode === "conversation") {
@@ -72,7 +72,7 @@ export const handleMessage = async (req, res) => {
     // ✍️ Correction (fallback to OpenAI)
     if (mode === "correction") {
       const openai = getOpenAI();
-      const chatHistory = getMemory(userId, mode);
+      const chatHistory = await getMemory(userId, mode);
 
       const systemPrompt = `
 You are a German tutor.
@@ -88,7 +88,7 @@ Why: ...
 Example: ...
 `;
 
-      addToMemory(userId, mode, "user", message);
+      await addToMemory(userId, mode, "user", message);
 
       const completion = await openai.chat.completions.create({
         model: "gpt-4.1-mini",
@@ -104,7 +104,7 @@ Example: ...
         completion.choices?.[0]?.message?.content ||
         "Error generating response";
 
-      addToMemory(userId, mode, "assistant", reply);
+      await addToMemory(userId, mode, "assistant", reply);
 
       return res.json({ reply });
     }

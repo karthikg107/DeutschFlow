@@ -5,7 +5,7 @@ import { conversationPrompt } from "../../prompts/conversationPrompt.js";
 export const handleConversation = async (message, userId, level) => {
   const openai = getOpenAI();
 
-  const history = getMemory(userId, "conversation");
+  const history = await getMemory(userId, "conversation");
 
   const messages = [
     {
@@ -51,8 +51,8 @@ export const handleConversation = async (message, userId, level) => {
   }
 
   // 🧠 save memory AFTER formatting
-  addToMemory(userId, "conversation", "user", message);
-  addToMemory(userId, "conversation", "assistant", reply);
+  await addToMemory(userId, "conversation", "user", message);
+  await addToMemory(userId, "conversation", "assistant", reply);
 
   return reply;
 };
