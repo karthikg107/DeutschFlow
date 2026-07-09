@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
+import cookieParser from "cookie-parser";
 import rateLimit from "express-rate-limit";
 
 import aiRoutes from "./routes/aiRoutes.js";
@@ -39,6 +40,7 @@ app.use(
 );
 
 app.use(express.json());
+app.use(cookieParser());
 
 const otpLimiter = rateLimit({
   windowMs: 60 * 1000,

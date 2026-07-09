@@ -2,6 +2,7 @@ import bcrypt from "bcryptjs";
 import prisma from "../prisma/prismaClient.js";
 import generateToken from "../utils/generateToken.js";
 import { sendEmail } from "../utils/sendEmail.js";
+import { setTokenCookie, clearTokenCookie } from "../utils/tokenCookie.js";
 
 const welcomeHtml = (name) => `<!DOCTYPE html>
 <html lang="en">
@@ -190,6 +191,8 @@ if (!verifiedOtp) {
       welcomeHtml(user.name)
     ).catch(() => {});
 
+    setTokenCookie(res, generateToken(user.id));
+
     res.status(201).json({
 
       id: user.id,
@@ -198,14 +201,14 @@ if (!verifiedOtp) {
 
       email: user.email,
 
-      token: generateToken(user.id),
-
     });
 
   } catch (error) {
 
+    console.error("registerUser error:", error);
+
     res.status(500).json({
-      message: error.message,
+      message: "Something went wrong. Please try again.",
     });
 
   }
@@ -267,6 +270,8 @@ export const loginUser = async (req, res) => {
 
     }
 
+    setTokenCookie(res, generateToken(user.id));
+
     res.json({
 
       id: user.id,
@@ -275,16 +280,25 @@ export const loginUser = async (req, res) => {
 
       email: user.email,
 
-      token: generateToken(user.id),
-
     });
 
   } catch (error) {
 
+    console.error("loginUser error:", error);
+
     res.status(500).json({
-      message: error.message,
+      message: "Something went wrong. Please try again.",
     });
 
   }
 
+};
+
+/* ======================================
+   LOGOUT USER
+====================================== */
+
+export const logoutUser = (req, res) => {
+  clearTokenCookie(res);
+  res.json({ message: "Logged out" });
 };
