@@ -122,8 +122,10 @@ export const saveProgress = async (
 
   } catch (error) {
 
+    console.error("progress error:", error);
+
     res.status(500).json({
-      message: error.message,
+      message: "Something went wrong. Please try again.",
     });
   }
 };
@@ -146,8 +148,10 @@ export const getProgress = async (
 
   } catch (error) {
 
+    console.error("progress error:", error);
+
     res.status(500).json({
-      message: error.message,
+      message: "Something went wrong. Please try again.",
     });
   }
 };

@@ -95,8 +95,10 @@ if (!passwordRegex.test(password)) {
 
   } catch (error) {
 
+    console.error("password error:", error);
+
     res.status(500).json({
-      message: error.message,
+      message: "Something went wrong. Please try again.",
     });
 
   }

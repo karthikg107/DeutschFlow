@@ -107,7 +107,7 @@ Example: ...
     console.error(error.stack);
 
     res.status(500).json({
-      error: error.message || "Internal server error",
+      message: "Something went wrong. Please try again.",
     });
   }
 };
