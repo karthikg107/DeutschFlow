@@ -166,6 +166,10 @@
   min-width: 64px;
 }
 
+.ai-level-select:focus-visible {
+  border-color: rgba(99, 102, 241, 0.5);
+}
+
 .ai-level-select option {
   background: var(--bg-midnight);
   color: white;

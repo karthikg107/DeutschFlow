@@ -675,6 +675,10 @@ box-shadow:none;
 color:var(--text-muted);
 }
 
+.chat-input input:focus-visible{
+box-shadow:0 0 0 2px rgba(99,102,241,.5);
+}
+
 .chat-input button{
 padding:14px 18px;
 
