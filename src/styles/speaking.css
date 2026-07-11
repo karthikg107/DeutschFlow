@@ -303,25 +303,9 @@
 }
 
 
-.chat-box {
-  margin-top: 20px;
-
-  min-height: 400px;
-max-height: 400px;
-
-  overflow-y: auto;
-
-  padding: 16px;
-
-  border-radius: 12px;
-
-  background: var(--bg-slate);
-  border: 1px solid var(--bg-border);
-
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+/* (stale .chat-box rule removed — no speaking page renders .chat-box;
+   it leaked into the AI Tutor page and hard-capped its message list
+   at 400px, pushing the chat input off-screen on short mobile viewports) */
 
 .mia-message,
 .user-message {
@@ -775,7 +759,11 @@ max-height: 400px;
 
 @media (max-width: 768px) {
   .talk-page {
-    height: calc(100dvh - 60px);
+    /* Height comes from flex sizing (see the mobile block further down);
+       overflow visible so the page-level scroll can reach the mic area
+       if content ever exceeds the viewport. */
+    height: auto;
+    overflow: visible;
   }
 }
 
@@ -1466,9 +1454,11 @@ max-height: 400px;
   .talk-page {
     display: flex;
     flex-direction: column;
-    overflow: hidden;
     padding: 0 16px;
-    height: 100%;
+    /* flex: 1 (not height: 100%) — the parent .dashboard-content also
+       contains the 56px mobile header, so 100% overflows the container
+       and the mic area gets clipped out of reach. */
+    flex: 1;
     min-height: 0;
   }
 

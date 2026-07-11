@@ -5,8 +5,11 @@
 .ai-page {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  overflow: hidden;
+  /* flex: 1 (not height: 100%) — the parent .dashboard-content also contains
+     the 56px mobile header, so 100% overflows the container by exactly that
+     much and the input bar gets clipped by the container's overflow. */
+  flex: 1;
+  min-height: 0;
 }
 
 .ai-page-header {
@@ -92,6 +95,10 @@
   .chat-input {
     padding: 10px 12px;
     padding-bottom: max(12px, env(safe-area-inset-bottom, 12px));
+    /* Keep the input visible even if the page scrolls (e.g. keyboard open) */
+    position: sticky;
+    bottom: 0;
+    background: var(--bg-root);
   }
 }
 

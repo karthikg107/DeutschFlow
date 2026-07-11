@@ -123,7 +123,10 @@
 
 @media (max-width: 768px) {
   .content-fixed {
-    overflow: hidden !important;
+    /* overflow-y auto (not hidden): if content ever exceeds the viewport
+       (on-screen keyboard, small screens), the page scrolls instead of
+       clipping the input bar out of reach. overflow-x stays hidden. */
+    overflow-y: auto !important;
     height: calc(100dvh - 60px) !important;
     min-height: 0 !important;
     padding-bottom: 0 !important;
@@ -235,7 +238,7 @@
     padding-bottom: 0 !important;
     min-height: 0 !important;
     height: calc(100dvh - 60px) !important;
-    overflow: hidden !important;
+    overflow-y: auto !important;
   }
 
   .mobile-header {
