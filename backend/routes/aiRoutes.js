@@ -1,5 +1,5 @@
 import express from "express";
-import rateLimit from "express-rate-limit";
+import rateLimit, { ipKeyGenerator } from "express-rate-limit";
 import { handleMessage } from "../controllers/aiController.js";
 import protect from "../middleware/authMiddleware.js";
 
@@ -13,7 +13,7 @@ const aiChatLimiter = rateLimit({
   max: 20,
   standardHeaders: true,
   legacyHeaders: false,
-  keyGenerator: (req) => req.user?.id ?? req.ip,
+  keyGenerator: (req) => req.user?.id ?? ipKeyGenerator(req.ip),
   message: {
     message: "Too many requests. Please wait a moment and try again.",
   },

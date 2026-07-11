@@ -4,7 +4,6 @@ import {
   useEffect,
   useState,
 } from "react";
-import api from "../utils/api";
 
 const AuthContext = createContext();
 
@@ -29,7 +28,6 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = () => {
-    api.post("/auth/logout").catch(() => {});
     localStorage.removeItem("userInfo");
     setUser(null);
     window.location.href = "/login";
