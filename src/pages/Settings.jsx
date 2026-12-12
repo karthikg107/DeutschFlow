@@ -1,6 +1,6 @@
 import AppLayout from "../components/Layout/AppLayout";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 import {
   User, Mail, CreditCard, Shield, FileText,
   MessageSquare, Lock, LogOut, ChevronRight,

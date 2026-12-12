@@ -1,6 +1,6 @@
 import { Bot, Mic, TrendingUp, Star } from "lucide-react";
 import AppLayout from "../components/Layout/AppLayout";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 import toast from "react-hot-toast";
 import "../styles/pricing.css";
 

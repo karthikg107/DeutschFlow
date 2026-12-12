@@ -1,10 +1,6 @@
-import {
-  createContext,
-  useContext,
-  useState,
-} from "react";
+import { useState } from "react";
 
-const AuthContext = createContext();
+import { AuthContext } from "./useAuth";
 
 export const AuthProvider = ({ children }) => {
   // Read the saved login synchronously so protected routes see the user
@@ -44,8 +40,4 @@ export const AuthProvider = ({ children }) => {
       {children}
     </AuthContext.Provider>
   );
-};
-
-export const useAuth = () => {
-  return useContext(AuthContext);
 };

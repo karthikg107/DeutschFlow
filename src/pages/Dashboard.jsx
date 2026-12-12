@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Trophy, Flame, BookOpen, TrendingUp, AlertTriangle } from "lucide-react";
 import api from "../utils/api";
 import "../styles/dashboard.css";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 import AppLayout from "../components/Layout/AppLayout";
 
 // ── Error Boundary ──────────────────────────────────────────
