@@ -1,22 +1,22 @@
 import {
   createContext,
   useContext,
-  useEffect,
   useState,
 } from "react";
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
-
-  useEffect(() => {
-    const storedUser = localStorage.getItem("userInfo");
-
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
+  // Read the saved login synchronously so protected routes see the user
+  // on the very first render (otherwise a refresh redirects to /login).
+  const [user, setUser] = useState(() => {
+    try {
+      const storedUser = localStorage.getItem("userInfo");
+      return storedUser ? JSON.parse(storedUser) : null;
+    } catch {
+      return null;
     }
-  }, []);
+  });
 
   const login = (userData) => {
     localStorage.setItem(
