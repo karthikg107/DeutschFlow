@@ -69,7 +69,6 @@ function detectIntent(userInput, phrases) {
 export async function handleRoleplayTurn({
   userInput,
   scenarioId = "cafe",
-  level = "A1",
   sessionId,
 }) {
   const { scenario, phrases } = scenarios[scenarioId];
@@ -104,7 +103,7 @@ export async function handleRoleplayTurn({
 
   let nextIndex = memory.currentStepIndex;
 
-  let feedback = null;
+  let feedback;
 
   // VALID STEP
   if (

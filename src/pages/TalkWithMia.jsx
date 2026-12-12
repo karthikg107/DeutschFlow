@@ -1,7 +1,6 @@
 import AppLayout from "../components/Layout/AppLayout";
 import PageHeader from "../components/Layout/PageHeader";
 import { Mic } from "lucide-react";
-import { useNavigate } from "react-router-dom";
 import { startSpeechRecognition } from "../utils/speechRecognition";
 import { useState, useRef, useEffect } from "react";
 import api from "../utils/api";
@@ -21,7 +20,6 @@ function TalkWithMia() {
 
   const chatEndRef   = useRef(null);
   const isMountedRef = useRef(false);
-  const navigate     = useNavigate();
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });

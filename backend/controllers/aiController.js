@@ -53,7 +53,7 @@ export const handleMessage = async (req, res) => {
 
     // 🔄 Translation
     if (mode === "translation") {
-      const reply = await handleTranslation(message, level);
+      const reply = await handleTranslation(message);
       return res.json({ reply });
     }
 

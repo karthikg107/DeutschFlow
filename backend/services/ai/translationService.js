@@ -1,6 +1,6 @@
 import { getOpenAI } from "../../utils/openaiClient.js";
 
-export const handleTranslation = async (message, level) => {
+export const handleTranslation = async (message) => {
   const openai = getOpenAI();
 
   const completion = await openai.chat.completions.create({

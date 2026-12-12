@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
   Menu, X, Bot, BookOpen, Mic, GraduationCap,
-  MessageSquare, Volume2, MapPin, Zap, Check,
+  MapPin, Zap, Check,
   ChevronRight, Globe, Layers, Star,
 } from "lucide-react";
 import "./Landing.css";

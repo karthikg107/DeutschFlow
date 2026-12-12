@@ -2,8 +2,6 @@ import express from "express";
 
 import {
   getVocabularyByLevel,
-  searchVocabulary,
-  getTopicVocabulary,
   saveWord,
   getSavedWords,
   removeSavedWord,

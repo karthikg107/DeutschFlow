@@ -18,7 +18,7 @@ const MODE_INTROS = {
 
 function AITutor() {
   const [messages, setMessages] = useState([
-    { role: "ai", text: "Hallo! Wie kann ich dir helfen?" },
+    { role: "ai", text: MODE_INTROS.conversation },
   ]);
   const [input, setInput]     = useState("");
   const [mode, setMode]       = useState("conversation");
@@ -30,9 +30,12 @@ function AITutor() {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [messages, loading]);
 
-  useEffect(() => {
-    setMessages([{ role: "ai", text: MODE_INTROS[mode] }]);
-  }, [mode]);
+  // Switching modes starts a fresh chat with that mode's intro.
+  const changeMode = (newMode) => {
+    if (newMode === mode) return;
+    setMode(newMode);
+    setMessages([{ role: "ai", text: MODE_INTROS[newMode] }]);
+  };
 
   const sendMessage = async () => {
     if (!input.trim() || loading) return;
@@ -94,7 +97,7 @@ function AITutor() {
                     role="tab"
                     aria-selected={mode === m.id}
                     className={`ai-tab${mode === m.id ? " active" : ""}`}
-                    onClick={() => setMode(m.id)}
+                    onClick={() => changeMode(m.id)}
                   >
                     {m.label}
                   </button>

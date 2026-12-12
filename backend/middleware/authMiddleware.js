@@ -42,7 +42,7 @@ const protect = async (req, res, next) => {
 
     next();
 
-  } catch (error) {
+  } catch {
 
     res.status(401).json({
       message: "Token failed",
