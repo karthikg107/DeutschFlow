@@ -1,0 +1,33 @@
+name: Keep database awake
+
+# Supabase pauses free-plan projects after about a week without activity.
+# This hits a public API route that reads the database once a day, so the
+# project stays active. It also wakes the Render backend if it is asleep.
+
+on:
+  schedule:
+    - cron: "17 6 * * *" # daily at 06:17 UTC
+  workflow_dispatch: # allow running it by hand from the Actions tab
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Query the database through the API
+        run: |
+          url="https://deutschflow-backend.onrender.com/api/grammar"
+          # The free Render instance can take up to a minute to wake up,
+          # so allow a long timeout and a few retries.
+          for attempt in 1 2 3; do
+            code=$(curl -s -o /tmp/body.json -w "%{http_code}" --max-time 120 "$url" || echo "000")
+            echo "Attempt $attempt: HTTP $code"
+            if [ "$code" = "200" ]; then
+              echo "Database responded OK."
+              exit 0
+            fi
+            sleep 30
+          done
+          echo "::error::Database check failed (last HTTP $code). The Supabase project may be paused."
+          head -c 500 /tmp/body.json || true
+          exit 1
