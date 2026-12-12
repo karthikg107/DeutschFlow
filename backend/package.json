@@ -1,12 +1,14 @@
 {
-  "name": "backend",
+  "name": "deutschflow-backend",
   "version": "1.0.0",
-  "description": "AI backend",
+  "description": "REST API for DeutschFlow: auth, lessons, vocabulary, progress and tutor chat",
   "main": "server.js",
   "type": "module",
   "scripts": {
-    "dev": "nodemon server.js",
-    "seed": "node prisma/seed.js"
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node prisma/seed.js",
+    "seed:vocabulary": "node prisma/seedVocabulary.js"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
