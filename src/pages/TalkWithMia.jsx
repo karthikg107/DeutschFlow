@@ -1,7 +1,7 @@
 import AppLayout from "../components/Layout/AppLayout";
 import PageHeader from "../components/Layout/PageHeader";
 import { Mic } from "lucide-react";
-import { startSpeechRecognition } from "../utils/speechRecognition";
+import { startSpeechRecognition, speechErrorMessage } from "../utils/speechRecognition";
 import { useState, useRef, useEffect } from "react";
 import api from "../utils/api";
 import toast from "react-hot-toast";
@@ -17,6 +17,7 @@ function TalkWithMia() {
   const [isMiaTyping, setIsMiaTyping]   = useState(false);
   const [isMiaSpeaking, setIsMiaSpeaking] = useState(false);
   const [miaCompleted, setMiaCompleted] = useState(false);
+  const [micError, setMicError]         = useState("");
 
   const chatEndRef   = useRef(null);
   const isMountedRef = useRef(false);
@@ -83,6 +84,7 @@ function TalkWithMia() {
   };
 
   function handleMicClick() {
+    setMicError("");
     startSpeechRecognition(
       (transcript) => {
         setMessages((prev) => {
@@ -124,7 +126,11 @@ function TalkWithMia() {
       },
       "de-DE",
       () => setIsRecording(true),
-      () => setIsRecording(false)
+      () => setIsRecording(false),
+      (code) => {
+        setIsRecording(false);
+        setMicError(speechErrorMessage(code));
+      }
     );
   }
 
@@ -205,6 +211,7 @@ function TalkWithMia() {
               ? "Wait for Mia…"
               : "Tap to speak"}
           </p>
+          {micError && <p className="pronun-error">{micError}</p>}
         </div>
       </div>
     </AppLayout>

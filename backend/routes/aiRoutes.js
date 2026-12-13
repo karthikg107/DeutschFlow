@@ -1,6 +1,7 @@
 import express from "express";
 import rateLimit, { ipKeyGenerator } from "express-rate-limit";
 import { handleMessage } from "../controllers/aiController.js";
+import { transcribeAudio } from "../controllers/transcribeController.js";
 import protect from "../middleware/authMiddleware.js";
 
 const router = express.Router();
@@ -20,5 +21,13 @@ const aiChatLimiter = rateLimit({
 });
 
 router.post("/chat", protect, aiChatLimiter, handleMessage);
+
+router.post(
+  "/transcribe",
+  protect,
+  aiChatLimiter,
+  express.raw({ type: "audio/*", limit: "5mb" }),
+  transcribeAudio
+);
 
 export default router;

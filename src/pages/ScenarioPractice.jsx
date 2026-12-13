@@ -5,6 +5,7 @@ import speakingScenarios from "../data/speakingScenarios";
 import AppLayout from "../components/Layout/AppLayout";
 import PageHeader from "../components/Layout/PageHeader";
 import api from "../utils/api";
+import { startSpeechRecognition, speechErrorMessage } from "../utils/speechRecognition";
 import toast from "react-hot-toast";
 import "../styles/speaking.css";
 
@@ -75,24 +76,7 @@ function ScenarioPractice() {
     setError("");
     if (isRecording || isMiaSpeaking) return;
 
-    const SpeechRecognition =
-      window.SpeechRecognition || window.webkitSpeechRecognition;
-
-    if (!SpeechRecognition) {
-      setError("Speech recognition is not supported in this browser.");
-      return;
-    }
-
-    const recognition = new SpeechRecognition();
-    recognition.lang = "de-DE";
-    recognition.continuous = false;
-    recognition.interimResults = false;
-
-    recognition.onstart = () => setIsRecording(true);
-    recognition.onend   = () => setIsRecording(false);
-
-    recognition.onresult = (event) => {
-      const text = event.results[event.results.length - 1][0].transcript;
+    const handleResult = (text) => {
       setUserAnswers((prev) => [...prev, text]);
 
       const questions = selectedScenario.questions;
@@ -116,19 +100,16 @@ function ScenarioPractice() {
       speak(miaReply);
     };
 
-    recognition.onerror = (event) => {
-      setIsRecording(false);
-      if (event.error === "no-speech")
-        setError("We couldn't hear anything. Please try again.");
-      else if (event.error === "audio-capture")
-        setError("Microphone not detected.");
-      else if (event.error === "not-allowed")
-        setError("Microphone permission denied.");
-      else
-        setError("Speech recognition failed.");
-    };
-
-    recognition.start();
+    startSpeechRecognition(
+      handleResult,
+      "de-DE",
+      () => setIsRecording(true),
+      () => setIsRecording(false),
+      (code) => {
+        setIsRecording(false);
+        setError(speechErrorMessage(code));
+      }
+    );
   }
 
   function handleTryAgain() {
